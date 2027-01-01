@@ -1,96 +1,64 @@
-# 🧰 InfraToolBox – Scripts de Automação para Infraestrutura
+# InfraToolBox
 
-Este é um conjunto de ferramentas em **PowerShell** e **Python** voltado para **infraestrutura de TI**, focado em monitoramento, segurança, suporte técnico e automações administrativas.
+Scripts curtos em PowerShell e Python para conferir máquinas e conexões de rede.
 
----
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
-## 🎯 Funcionalidades
+| Script | O que faz |
+|---|---|
+| [`verificar-ping-em-massa.ps1`](powershell/verificar-ping-em-massa.ps1) | Mostra quais hosts de uma lista respondem ao ping |
+| [`powershellmonitor-recursos.ps1`](powershell/powershellmonitor-recursos.ps1) | Lista os 10 processos que mais usaram CPU, o uso atual da CPU e a memória livre |
+| [`monitor_cpu_memoria.py`](python/monitor_cpu_memoria.py) | Mostra o uso de CPU e de memória |
+| [`alerta_email_queda.py`](python/alerta_email_queda.py) | Envia um e-mail se um host não responder ao ping |
 
-- 🧠 **Monitoramento de Recursos:** Exibe o uso de CPU e memória em tempo real
-- 🌐 **Ping em Massa:** Testa a conectividade de vários hosts simultaneamente
-- 📧 **Alerta por E-mail:** Envia aviso automático quando um host está offline
-- 🔐 **Firewall Automático:** Bloqueia IPs suspeitos diretamente no firewall do Windows
-- 📑 **Exportação de Logs:** Coleta logs do sistema e salva para análise
+## Demo
 
----
-
-## 🧱 Requisitos
-
-### ⚙️ PowerShell
-
-- PowerShell 5.1+ (nativo no Windows)
-- Para permitir execução de scripts:
-```powershell
-Set-ExecutionPolicy RemoteSigned
+```text
+> .\powershell\verificar-ping-em-massa.ps1
+8.8.8.8 está ONLINE
+1.1.1.1 está ONLINE
+google.com está ONLINE
 ```
 
-### 🐍 Python 3.x
+## Instalação
 
-- Python instalado: [https://python.org](https://python.org)
-- Pacotes:
-  - `psutil` – Monitoramento de sistema
-  - `smtplib` – E-mails (nativo no Python)
-  - `subprocess`, `socket` – Nativos
+Requer Windows com PowerShell 5.1 ou mais novo. Os scripts em Python pedem Python 3.
 
-Instale os pacotes com:
-
-```bash
+```powershell
+git clone https://github.com/WallanDavid/InfraToolBox
+cd InfraToolBox
 pip install psutil
 ```
 
----
-
-## 📁 Estrutura do Projeto
-
-```
-InfraToolBox/
-├── powershell/
-│   ├── monitor-recursos.ps1
-│   ├── verificar-ping-em-massa.ps1
-│
-├── python/
-│   ├── monitor_cpu_memoria.py
-│   ├── alerta_email_queda.py
-│
-├── docs/
-│   ├── tutorial_instalacao.md
-│   └── exemplos_outputs.md
-```
-
----
-
-## ▶️ Como Executar
-
-### 💻 PowerShell
+Se o Windows bloquear os scripts, libere-os só na janela atual:
 
 ```powershell
-cd .\powershell\
-.\monitor-recursos.ps1
+Set-ExecutionPolicy -Scope Process RemoteSigned
 ```
 
-### 🐍 Python
+## Uso
 
-```bash
-cd python
-python monitor_cpu_memoria.py
+```powershell
+.\powershell\verificar-ping-em-massa.ps1
+.\powershell\powershellmonitor-recursos.ps1
+python python\monitor_cpu_memoria.py
 ```
 
----
+Para testar outros hosts, edite a lista `$hosts` no início do script de ping.
 
-## 📚 Exemplos e Documentação
+O alerta por e-mail precisa ser configurado antes: edite remetente, destinatário e senha em `alerta_email_queda.py`. No Gmail, use uma senha de app. **Não envie o arquivo com a senha para o GitHub.**
 
-Acesse a pasta `docs/` para tutoriais completos, prints de exemplo e instruções passo a passo.
+## Arquitetura
 
----
+Cada script é independente, faz uma verificação e termina. Para repetir, use o Agendador de Tarefas do Windows.
 
-## 🛡️ Licença
+## Limitações conhecidas
 
-Distribuído sob a Licença MIT. Você pode usar, modificar e distribuir com liberdade (mas dá aquela moral com um ⭐, né?)
+- A configuração fica dentro dos scripts, sem parâmetros.
+- `monitor_cpu_memoria.py` também roda em Linux e macOS; os outros são só para Windows.
+- O alerta confere um host por vez e manda um novo e-mail a cada execução enquanto ele estiver fora.
+- Não há testes automatizados.
 
----
+## Licença
 
-## 👨‍💻 Autor
-
-**Wallan Peixoto**  
-Especialista em Infraestrutura, Cloud, Suporte, Automação  
-GitHub: [@WallanDavid](https://github.com/WallanDavid)
+[MIT](LICENSE)
