@@ -3,6 +3,7 @@
 Scripts curtos em PowerShell e Python para conferir máquinas e conexões de rede.
 
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+[![Espelho](https://github.com/WallanDavid/InfraToolBox/actions/workflows/mirror.yml/badge.svg)](https://gitlab.com/WallanDavid/InfraToolBox)
 
 | Script | O que faz |
 |---|---|
